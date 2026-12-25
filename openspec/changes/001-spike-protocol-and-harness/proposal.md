@@ -29,4 +29,6 @@ None. This change alters no spec-level behavior; its `.openspec.yaml` sets `skip
 - **Human-scoped files:** none expected.
 - **Unsafe code:** None expected.
 - **Depends on:** none.
+- **Prior work:** Grust v2, `querygraph/grust` at `58c01ed2db7e46e8637d247c9b62d0f4f1b3e086` (MIT OR Apache-2.0). No code is copied; the protocol lessons it supplies are cited in `design.md`.
+- **New spike-only dependencies:** `arrow-array`, `arrow-schema`, `arrow-csv`, `serde`, `serde_json`, `sha2`, `ureq`, `zstd`, `tar`, `flate2`, and `stats_alloc` behind a feature. None reaches product crates.
 - **Note:** Spike code lives in `spikes/<change-id>/`, outside the product workspace members. Product crates never import it, and the decision record removes it.

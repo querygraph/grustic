@@ -38,3 +38,16 @@ normative definition in `openspec/specs/`, the spec's definition wins.
   `openspec/changes/`. Drafts after the plan review are provisional.
 - **Design goals G1–G3**: extension scenarios that guide hook design; see
   [design-goals.md](design-goals.md).
+- **Spike**: a time-boxed experiment, run as its own OpenSpec change, whose
+  evidence informs a foundation decision. Its code lives in
+  `spikes/<change-id>/` and is deleted by the decision record; its results and
+  findings stay in the archived change. Protocol: `spikes/README.md`.
+- **Paired ratio**: a candidate's median time over the baseline's median,
+  measured in interleaved A-B-B-A rounds of separate processes, reported per
+  round and over all rounds with the min–max of the per-round ratios.
+- **A/A noise floor**: the spread of paired ratios when the same binary runs
+  as both A and B on a host. A ratio inside it does not distinguish
+  candidates; spikes cite it next to every ratio.
+- **Host class**: `shared` or `dedicated`, declared for every run with no
+  default. On a shared host, or when a cell's CPU steal exceeds 1 %, only
+  paired ratios are cited, never absolute times.

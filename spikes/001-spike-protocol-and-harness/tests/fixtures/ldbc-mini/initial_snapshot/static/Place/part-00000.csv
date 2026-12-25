@@ -1,0 +1,4 @@
+id|name|url|type|PartOfPlaceId
+10|Springfield|http://example.org/p10|City|20
+20|Freedonia|http://example.org/p20|Country|30
+30|Atlantis|http://example.org/p30|Continent|
