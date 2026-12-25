@@ -7,6 +7,7 @@ There is no Rust workspace yet. Every later change needs one place where the too
 ## What Changes
 
 - Cargo workspace with a `crates/` layout, pinned `rust-toolchain.toml`, edition and minimum supported Rust version.
+- The root workspace sets `exclude = ["spikes"]`: `spikes/` is a separate, temporary Cargo workspace (change `001-spike-protocol-and-harness`, design D1) and never becomes a product workspace member. Root CI gates do not build it.
 - Workspace lints: `unsafe_code = "deny"`; Clippy `undocumented_unsafe_blocks` and `multiple_unsafe_ops_per_block` denied; `missing_docs` on public items; an agreed pedantic subset.
 - CI on a clean checkout of the exact commit with `CARGO_INCREMENTAL=0`: `cargo fmt --check`, `cargo clippy --workspace --all-targets -D warnings`, `cargo test --workspace`, `cargo doc --no-deps` with warnings denied.
 - CI runs `openspec validate --all --strict`.

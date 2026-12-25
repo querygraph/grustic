@@ -67,6 +67,17 @@ the concrete resolver or optimizer.
 | Distribution | Partitioning properties, extension codec | `grustic-plan`, `grustic-session` |
 | Backend | Capability registration and execution | backend crates |
 
+## Spike workspace
+
+`spikes/` is a separate, temporary Cargo workspace outside the product
+crates. Product crates never depend on it, the root workspace excludes it, and
+the decision record (`013-foundation-decision-record`) deletes it.
+Everything under `spikes/`, including its manifests, is agent-scoped. It
+builds on the current stable toolchain with no toolchain pin; run headers
+record the exact `rustc`. The shared harness crate `spike-harness` lives in
+`spikes/001-spike-protocol-and-harness/`; each spike adds
+`spikes/<change-id>/` and depends on it by path.
+
 ## Crate layout
 
 Each crate separates its human-scoped public surface from agent-scoped

@@ -1,0 +1,39 @@
+[package]
+name = "spike-harness"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Shared measurement harness, datasets and paired runner for Grustic spikes."
+
+[lints]
+workspace = true
+
+[features]
+# Installs stats_alloc as the global allocator for the counting pass (design D3).
+count-allocations = ["dep:stats_alloc"]
+
+[dependencies]
+arrow-array = "60.2"
+arrow-schema = "60.2"
+arrow-csv = "60.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+ureq = "3.6"
+zstd = "0.14"
+tar = "0.4"
+flate2 = "1"
+stats_alloc = { version = "0.1.10", optional = true }
+
+[[bin]]
+name = "spike-data"
+path = "src/bin/spike-data.rs"
+
+[[bin]]
+name = "spike-pair"
+path = "src/bin/spike-pair.rs"
+
+[[bin]]
+name = "spike-smoke"
+path = "src/bin/spike-smoke.rs"

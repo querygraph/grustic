@@ -1,14 +1,19 @@
 # Machine-local agent notes and setup (see AGENTS.md).
 /.local/
 
+# Temporary cloud credentials for the benchmark host.
+/.aws-sessions/
+
 # Build output when CARGO_TARGET_DIR is not redirected.
 /target/
+/spikes/target/
 
 # Python tooling caches.
 __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Agent containers
+# Agent containers and session transcripts; transcripts can hold credentials.
 .claude-container
+/.agent-shell/
 .dsh

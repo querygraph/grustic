@@ -1,0 +1,26 @@
+# Spike workspace (design D1 of change 001-spike-protocol-and-harness).
+# Separate from the product workspace; spike code is temporary and agent-scoped.
+[workspace]
+members = ["0*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+unwrap_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"
